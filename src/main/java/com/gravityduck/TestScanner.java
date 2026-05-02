@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class TestScanner {
     public static void main(String[] args) throws Exception {
-        Scanner scanner = new Scanner(new File("GravityDuckJava/Maps/2.txt"));
+        Scanner scanner = new Scanner(new File("Maps/2.txt"));
         double s_x = scanner.nextDouble();
         double s_y = scanner.nextDouble();
         double s_gra = scanner.nextDouble();

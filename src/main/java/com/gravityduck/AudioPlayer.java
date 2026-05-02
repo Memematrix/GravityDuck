@@ -13,13 +13,13 @@ public class AudioPlayer {
     public void playOneTime(String type) {
         String path = "";
         if (type.equals("dead")) {
-            path = "GravityDuckJava/res/audio/Dead.wav";
+            path = "res/audio/Dead.wav";
         } else if (type.equals("fly")) {
-            path = "GravityDuckJava/res/audio/Switch.wav";
+            path = "res/audio/Switch.wav";
         } else if (type.equals("pick")) {
-            path = "GravityDuckJava/res/audio/Pick_Egg.wav";
+            path = "res/audio/Pick_Egg.wav";
         } else if (type.equals("touch")) {
-            path = "GravityDuckJava/res/audio/Touch_Switch.wav";
+            path = "res/audio/Touch_Switch.wav";
         }
 
         if (!path.isEmpty()) {
@@ -29,7 +29,7 @@ public class AudioPlayer {
 
     public void playAllTime(String type) {
         if (type.equals("bgr")) {
-            String path = "GravityDuckJava/res/audio/Background.wav"; // Assuming user converts to wav, or just skip if missing.
+            String path = "res/audio/Background.wav"; // Assuming user converts to wav, or just skip if missing.
             File file = new File(path);
             if (!file.exists()) {
                 System.out.println("Warning: Background.wav not found. If you have Background.mp3, please convert it to .wav to play natively in Java.");

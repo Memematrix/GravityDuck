@@ -22,8 +22,8 @@ public class GameMap {
     private BufferedImage imgPlayerDeath;
 
     public void loadPlayerAnimation(Player player, SwitchButton swButton) {
-        BufferedImage img = TextureLoader.loadImage("GravityDuckJava/res/image/Game/Player.png");
-        BufferedImage imgSwitch = TextureLoader.loadImage("GravityDuckJava/res/image/Game/Switch.png");
+        BufferedImage img = TextureLoader.loadImage("res/image/Game/Player.png");
+        BufferedImage imgSwitch = TextureLoader.loadImage("res/image/Game/Switch.png");
         swButton.setImgSwitchButton(imgSwitch);
 
         for (int i = 0; i < 6; i++) {
@@ -60,7 +60,7 @@ public class GameMap {
             }
         }
         
-        player.Img_Player_Death = TextureLoader.loadImage("GravityDuckJava/res/image/Game/Death.png");
+        player.Img_Player_Death = TextureLoader.loadImage("res/image/Game/Death.png");
     }
 
     public void reset() {
@@ -69,8 +69,8 @@ public class GameMap {
         currentFrame = 0;
     }
 
-    public void loadMap(int level, Player player, SwitchButton swbutton, EnemyManager enemyManager) {
-        String filePath = "GravityDuckJava/Maps/" + level + ".txt";
+    public void loadMap(int level, Player player, SwitchButton swbutton) {
+        String filePath = "Maps/" + level + ".txt";
         try {
             Scanner scanner = new Scanner(new File(filePath));
             double s_x = scanner.nextDouble();
@@ -113,27 +113,6 @@ public class GameMap {
             }
             swbutton.importButtons(vec);
 
-            enemyManager.clear();
-            
-            // Search for "ENEMIES" marker to ignore garbage data at the end of original files
-            while (scanner.hasNext()) {
-                if (scanner.next().equals("ENEMIES")) {
-                    if (scanner.hasNextDouble()) {
-                        double numEnemies = scanner.nextDouble();
-                        for (int i = 0; i < numEnemies; i++) {
-                            if (!scanner.hasNextInt()) break;
-                            int type = scanner.nextInt();
-                            float ex = scanner.nextFloat();
-                            float ey = scanner.nextFloat();
-                            int arg1 = scanner.nextInt();
-                            int arg2 = scanner.nextInt();
-                            enemyManager.addEnemy(type, ex, ey, arg1, arg2);
-                        }
-                    }
-                    break;
-                }
-            }
-
             scanner.close();
         } catch (FileNotFoundException e) {
             System.err.println("Failed Open Map: " + filePath);
@@ -163,7 +142,7 @@ public class GameMap {
     }
 
     public void loadEggAnimation() {
-        BufferedImage img = TextureLoader.loadImage("GravityDuckJava/res/image/Game/Egg.png");
+        BufferedImage img = TextureLoader.loadImage("res/image/Game/Egg.png");
         for (int i = 0; i < 2; i++) {
             int x = Utils.posEgg[i][0], y = Utils.posEgg[i][1];
             int w = Utils.posEgg[i][2], h = Utils.posEgg[i][3];
@@ -193,7 +172,7 @@ public class GameMap {
     }
 
     public void loadTiles() {
-        BufferedImage img = TextureLoader.loadImage("GravityDuckJava/res/image/Game/Tiles.png");
+        BufferedImage img = TextureLoader.loadImage("res/image/Game/Tiles.png");
         for (int i = 0; i < Utils.TILE_MAX; i++) {
             int x = (i % 11) * Utils.TILE_SIZE;
             int y = (i / 11) * Utils.TILE_SIZE;
